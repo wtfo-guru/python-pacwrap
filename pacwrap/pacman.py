@@ -1,5 +1,3 @@
-from typing import Tuple
-
 from pacwrap.pkgmgr import PackageHandler
 
 LPACMAN = "pacman"
@@ -17,18 +15,18 @@ class PacmanHandler(PackageHandler):
         switches = "-Ss"
         if self.refresh:
             self.requires_super_user()
-            switches = "{0}y".format(switches)
+            switches = f"{switches}y"
         return self.run_command((LPACMAN, switches, package))
 
-    def _file_cmd_args(self, fpath: str) -> Tuple[str, ...]:
+    def _file_cmd_args(self, fpath: str) -> tuple[str, ...]:
         """Return file command args for handler."""
         return (LPACMAN, "-Qo", fpath)
 
-    def _info_cmd_args(self, package: str) -> Tuple[str, ...]:
+    def _info_cmd_args(self, package: str) -> tuple[str, ...]:
         """Return info command args for handler."""
         return (LPACMAN, "-Qi", package)
 
-    def _list_package_args(self, package_nm: str) -> Tuple[str, ...]:
+    def _list_package_args(self, package_nm: str) -> tuple[str, ...]:
         """Return list package command args for handler."""
         return (LPACMAN, "-Ql", package_nm)
 
@@ -36,7 +34,7 @@ class PacmanHandler(PackageHandler):
         """Install specified package."""
         switches = "-S"
         if self.refresh:
-            switches = "{0}y".format(switches)
+            switches = f"{switches}y"
         cmd = (LPACMAN, switches, package)
         return self.run_command(cmd)
 

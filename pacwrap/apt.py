@@ -1,5 +1,3 @@
-from typing import Tuple
-
 from pacwrap.pkgmgr import PackageHandler
 
 LAPT = "apt"
@@ -35,14 +33,14 @@ class AptHandler(PackageHandler):
         cmd = (LAPT, "remove", package)
         return self.run_command(cmd)
 
-    def _file_cmd_args(self, fpn: str) -> Tuple[str, ...]:
+    def _file_cmd_args(self, fpn: str) -> tuple[str, ...]:
         """Return file command args for handler."""
         return ("dpkg", "-S", fpn)
 
-    def _list_package_args(self, package_nm: str) -> Tuple[str, ...]:
+    def _list_package_args(self, package_nm: str) -> tuple[str, ...]:
         """Return list package command args for handler."""
         return ("dpkg", "-L", package_nm)
 
-    def _info_cmd_args(self, package: str) -> Tuple[str, ...]:
+    def _info_cmd_args(self, package: str) -> tuple[str, ...]:
         """Return info command args for handler."""
         return (LAPT, "show", package)

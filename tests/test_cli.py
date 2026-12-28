@@ -43,7 +43,7 @@ def test_cli_version(cli_runner: CliRunner) -> None:
     fruit = cli_runner.invoke(cli.main, ["--version"])
     assert fruit.exit_code == 0
     assert not fruit.exception
-    assert fruit.output.strip() == "main, version {0}".format(VERSION)
+    assert fruit.output.strip() == f"main, version {VERSION}"
 
 
 def test_cli_file_command(cli_runner: CliRunner, phandler: str) -> None:
@@ -51,7 +51,7 @@ def test_cli_file_command(cli_runner: CliRunner, phandler: str) -> None:
     fruit = cli_runner.invoke(cli.main, ["--test", "file", "/usr/bin/bashbug"])
     assert not fruit.exception
     assert fruit.exit_code == 0
-    assert "created instance of class {0}".format(phandler) in fruit.output
+    assert f"created instance of class {phandler}" in fruit.output
     if phandler == "PacmanHandler":
         assert "noex: pacman -Qo /usr/bin/bashbug" in fruit.output
     elif phandler == "AptHandler":
@@ -65,7 +65,7 @@ def test_cli_list_package(cli_runner: CliRunner, phandler: str) -> None:
     fruit = cli_runner.invoke(cli.main, ["--test", "list", "bash"])
     assert not fruit.exception
     assert fruit.exit_code == 0
-    assert "created instance of class {0}".format(phandler) in fruit.output
+    assert f"created instance of class {phandler}" in fruit.output
     if phandler == "PacmanHandler":
         assert "noex: pacman -Ql bash" in fruit.output
     elif phandler == "AptHandler":
@@ -79,7 +79,7 @@ def test_cli_list_packages(cli_runner: CliRunner, phandler: str) -> None:
     fruit = cli_runner.invoke(cli.main, ["--test", "list"])
     assert not fruit.exception
     assert fruit.exit_code == 0
-    assert "created instance of class {0}".format(phandler) in fruit.output
+    assert f"created instance of class {phandler}" in fruit.output
     if phandler == "PacmanHandler":
         assert "noex: pacman -Qe" in fruit.output
     elif phandler == "AptHandler":
@@ -96,7 +96,7 @@ def test_cli_find_command(cli_runner: CliRunner, phandler: str) -> None:
     fruit = cli_runner.invoke(cli.main, ["--test", "find", "bash"])
     assert not fruit.exception
     assert fruit.exit_code == 0
-    assert "created instance of class {0}".format(phandler) in fruit.output
+    assert f"created instance of class {phandler}" in fruit.output
     if phandler == "PacmanHandler":
         assert "noex: pacman -Ss bash" in fruit.output
     elif phandler == "AptHandler":
@@ -112,7 +112,7 @@ def test_cli_find_refresh_option(cli_runner: CliRunner, phandler: str) -> None:
     fruit = cli_runner.invoke(cli.main, ["--test", "--refresh", "find", "bash"])
     assert not fruit.exception
     assert fruit.exit_code == 0
-    assert "created instance of class {0}".format(phandler) in fruit.output
+    assert f"created instance of class {phandler}" in fruit.output
     if phandler == "PacmanHandler":
         assert "noex: pacman -Ssy bash" in fruit.output
     elif phandler == "AptHandler":
@@ -128,7 +128,7 @@ def test_cli_find_names_only_command(cli_runner: CliRunner, phandler: str) -> No
     fruit = cli_runner.invoke(cli.main, ["--test", "find", "--names-only", "bash"])
     assert not fruit.exception
     assert fruit.exit_code == 0
-    assert "created instance of class {0}".format(phandler) in fruit.output
+    assert f"created instance of class {phandler}" in fruit.output
     if phandler == "PacmanHandler":
         assert "noex: pacman -Ss bash" in fruit.output
     elif phandler == "AptHandler":
@@ -144,7 +144,7 @@ def test_cli_info_command(cli_runner: CliRunner, phandler: str) -> None:
     fruit = cli_runner.invoke(cli.main, ["--test", "info", "bash"])
     assert not fruit.exception
     assert fruit.exit_code == 0
-    assert "created instance of class {0}".format(phandler) in fruit.output
+    assert f"created instance of class {phandler}" in fruit.output
     if phandler == "PacmanHandler":
         assert "noex: pacman -Qi bash" in fruit.output
     elif phandler == "AptHandler":
@@ -158,7 +158,7 @@ def test_cli_install_command(cli_runner: CliRunner, phandler: str) -> None:
     fruit = cli_runner.invoke(cli.main, ["--test", "install", "bash"])
     assert not fruit.exception
     assert fruit.exit_code == 0
-    assert "created instance of class {0}".format(phandler) in fruit.output
+    assert f"created instance of class {phandler}" in fruit.output
     if phandler == "PacmanHandler":
         assert "noex: pacman -S bash" in fruit.output
     elif phandler == "AptHandler":
@@ -174,7 +174,7 @@ def test_cli_install_refresh_option(cli_runner: CliRunner, phandler: str) -> Non
     fruit = cli_runner.invoke(cli.main, ["--test", "--refresh", "install", "bash"])
     assert not fruit.exception
     assert fruit.exit_code == 0
-    assert "created instance of class {0}".format(phandler) in fruit.output
+    assert f"created instance of class {phandler}" in fruit.output
     if phandler == "PacmanHandler":
         assert "noex: pacman -Sy bash" in fruit.output
     elif phandler == "AptHandler":
@@ -191,7 +191,7 @@ def test_cli_uninstall_command(cli_runner: CliRunner, phandler: str) -> None:
     fruit = cli_runner.invoke(cli.main, ["--test", "uninstall", "bash"])
     assert not fruit.exception
     assert fruit.exit_code == 0
-    assert "created instance of class {0}".format(phandler) in fruit.output
+    assert f"created instance of class {phandler}" in fruit.output
     if phandler == "PacmanHandler":
         assert "noex: pacman -R bash" in fruit.output
     elif phandler == "AptHandler":

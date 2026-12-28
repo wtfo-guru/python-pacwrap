@@ -1,5 +1,4 @@
 import os
-from typing import Optional
 
 from wtforglib.kinds import Fspec, StrAnyDict
 
@@ -8,7 +7,7 @@ class Options:
     """Class to manage options."""
 
     debug: int
-    output: Optional[Fspec]
+    output: Fspec | None
     quiet: bool
     names_only: bool
     refresh: bool
@@ -16,7 +15,7 @@ class Options:
     test: bool
     errors: int
 
-    def __init__(self, opts: Optional[StrAnyDict] = None):
+    def __init__(self, opts: StrAnyDict | None = None):
         """Construct options class."""
         if opts is None:
             opts = {}
@@ -31,7 +30,8 @@ class Options:
         self.test = opts.get("test", False)
         self.errors = 0
         if self.test:
-            print("created instance of class {0}".format(self.__class__.__name__))
+            c_name = self.__class__.__name__
+            print(f"created instance of class {c_name}")
 
     def isdebug(self) -> bool:
         """Return true if debug option > 0."""
@@ -52,11 +52,10 @@ class Options:
 
     def requires_super_user(self, prefix: str = "Specified action") -> None:
         """Require super user permission."""
-        if os.geteuid() != 0:
-            if not self.test:
-                raise PermissionError(
-                    "{0} requires super user priviledges.".format(prefix),
-                )
+        if os.geteuid() != 0 and not self.test:
+            raise PermissionError(
+                f"{prefix} requires super user priviledges.",
+            )
 
     def _debug(self, message: str) -> None:
         """Debug message."""
