@@ -66,21 +66,21 @@ def test_handler_list_package() -> None:
 
 def test_handler_run_pipes_script_good() -> None:
     """Test run pipes script good result."""
-    cmds = ("ls -l {0}".format(tempfile.gettempdir()), "sort")
+    cmds = (f"ls -l {tempfile.gettempdir()}", "sort")
     ohndlr = PackageHandler()
     assert ohndlr.run_pipes_script(cmds) == 0
 
 
 def test_handler_run_pipes_script_bad() -> None:
     """Test run pipes script bad result."""
-    cmds = ("ls -l {0}".format(tempfile.gettempdir()), "sort", "false")
+    cmds = (f"ls -l {tempfile.gettempdir()}", "sort", "false")
     ohndlr = PackageHandler()
     assert ohndlr.run_pipes_script(cmds) == 1
 
 
 def test_handler_run_pipes_script_output() -> None:
     """Test run pipes script file output."""
-    cmds = ("ls -l {0}".format(tempfile.gettempdir()), "sort")
+    cmds = (f"ls -l {tempfile.gettempdir()}", "sort")
     ohndlr = PackageHandler(out_opts)
     assert ohndlr.run_pipes_script(cmds) == 0
     assert OPATH.is_file()

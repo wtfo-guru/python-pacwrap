@@ -17,7 +17,7 @@ def test_options_debug_flag(capfd: pytest.CaptureFixture[str]) -> None:
     assert not oopts.isverbose()
     assert not oopts.istest()
     oopts._debug(CONST_TEST_STRING)
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert CONST_TEST_STRING in out
 
 
@@ -29,7 +29,7 @@ def test_options_verbose_flag(capfd: pytest.CaptureFixture[str]) -> None:
     assert oopts.isverbose()
     assert not oopts.istest()
     oopts._verbose(CONST_TEST_STRING)
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert CONST_TEST_STRING in out
 
 
@@ -37,7 +37,7 @@ def test_default_options(capfd: pytest.CaptureFixture[str]) -> None:
     """Test options defaults."""
     oopts = Options()
     oopts.trace(CONST_TEST_STRING)
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert not oopts.isdebug()
     assert not oopts.isverbose()
     assert not oopts.istest()
@@ -48,7 +48,7 @@ def test_options_test_flag(capfd: pytest.CaptureFixture[str]) -> None:
     """Test options test flag."""
     oopts = Options(test_opts)
     oopts.trace(CONST_TEST_STRING)
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert not oopts.isdebug()
     assert not oopts.isverbose()
     assert oopts.istest()

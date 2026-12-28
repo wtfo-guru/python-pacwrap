@@ -49,7 +49,7 @@ def test_file_command(
     """Test dnf handler file command."""
     assert isinstance(pwhandler, DnfHandler)
     t_res = pwhandler.file_action("/usr/bin/bashbug")
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert t_res == 0
     assert "noex: rpm -qf /usr/bin/bashbug" in out
 
@@ -59,7 +59,7 @@ def test_list_package(
 ) -> None:
     """Test list package."""
     t_res = pwhandler.list_package("bash")
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert t_res == 0
     assert "noex: rpm -ql bash" in out
 
@@ -69,7 +69,7 @@ def test_list_packages(
 ) -> None:
     """Test list package."""
     t_res = pwhandler.list_packages()
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert t_res == 0
     assert (
         "noex: rpm -qa --qf '%{name}-%{version}-%{release}.%{arch}.rpm\\n' | sort"
@@ -82,7 +82,7 @@ def test_find_action(
 ) -> None:
     """Test find action."""
     t_res = pwhandler.find_action("bash")
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert t_res == 0
     assert "noex: dnf search bash" in out
 
@@ -93,7 +93,7 @@ def test_find_action_refresh(
     """Test find action with refresh."""
     assert isinstance(refresh, DnfHandler)
     t_res = refresh.find_action("bash")
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert t_res == 0
     assert "noex: dnf --refresh search bash" in out
 
@@ -104,7 +104,7 @@ def test_find_action_names_only(
     """Test find action with names_only."""
     assert isinstance(names, DnfHandler)
     t_res = names.find_action("bash")
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert t_res == 0
     assert "noex: dnf search bash" in out
 
@@ -114,7 +114,7 @@ def test_info_action(
 ) -> None:
     """Test find action with names_only."""
     t_res = pwhandler.info_action("bash")
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert t_res == 0
     assert "noex: rpm -qi bash" in out
 
@@ -124,7 +124,7 @@ def test_install_action(
 ) -> None:
     """Test install action."""
     t_res = pwhandler.install_action("bash")
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert t_res == 0
     assert "noex: dnf install bash" in out
 
@@ -134,7 +134,7 @@ def test_install_action_refresh(
 ) -> None:
     """Test install action with refresh."""
     t_res = refresh.install_action("bash")
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert t_res == 0
     assert "noex: dnf --refresh install bash" in out
 
@@ -144,6 +144,6 @@ def test_uninstall_action(
 ) -> None:
     """Test uninstall action with refresh."""
     t_res = pwhandler.uninstall_action("bash")
-    out, err = capfd.readouterr()
+    out, _err = capfd.readouterr()
     assert t_res == 0
     assert "noex: dnf remove bash" in out

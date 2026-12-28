@@ -1,6 +1,5 @@
 import sys
-import types
-from typing import NoReturn, Optional
+from typing import NoReturn
 
 import click
 from click.core import Context
@@ -8,7 +7,6 @@ from click.core import Context
 from pacwrap.constants import VERSION
 from pacwrap.mkhandler import create_handler
 
-CONTEXT_SETTINGS = types.MappingProxyType({"help_option_names": ["-h", "--help"]})
 LPACKAGE = "package"
 KDEBUG = "debug"
 
@@ -20,7 +18,7 @@ def file_cmd(ctx: Context, filename: str) -> NoReturn:
     """Displays package if any that include the FILE."""
     options = ctx.obj.copy()
     if options[KDEBUG] > 0:
-        print("file_cmd({0}, {1}) called!".format(ctx.obj, filename))
+        print(f"file_cmd({ctx.obj}, {filename}) called!")
     phandler = create_handler(options)
     sys.exit(phandler.file_action(filename))
 
@@ -28,11 +26,11 @@ def file_cmd(ctx: Context, filename: str) -> NoReturn:
 @click.command(name="list")
 @click.argument(LPACKAGE, required=False, nargs=1)
 @click.pass_context
-def list_cmd(ctx: Context, package: Optional[str]) -> NoReturn:
+def list_cmd(ctx: Context, package: str | None) -> NoReturn:
     """Lists files in PACKAGE or installed packages when no PACKAGE specified."""
     options = ctx.obj.copy()
     if options[KDEBUG] > 0:
-        print("list_cmd({0}, {1}) called!".format(ctx.obj, package))
+        print(f"list_cmd({ctx.obj}, {package}) called!")
     phandler = create_handler(options)
     if package is None:
         vrtn = phandler.list_packages()
@@ -54,7 +52,7 @@ def find_cmd(ctx: Context, names_only: bool, package: str) -> NoReturn:
     options = ctx.obj.copy()
     options["names_only"] = names_only
     if options[KDEBUG] > 0:
-        print("find_cmd({0}, {1}) called!".format(ctx.obj, package))
+        print(f"find_cmd({ctx.obj}, {package}) called!")
     phandler = create_handler(options)
     sys.exit(phandler.find_action(package))
 
@@ -66,7 +64,7 @@ def info_cmd(ctx: Context, package: str) -> NoReturn:
     """Display information about PACKAGE."""
     options = ctx.obj.copy()
     if options[KDEBUG] > 0:
-        print("info_cmd({0}, {1}) called!".format(ctx.obj, package))
+        print(f"info_cmd({ctx.obj}, {package}) called!")
     phandler = create_handler(options)
     sys.exit(phandler.info_action(package))
 
@@ -78,7 +76,7 @@ def install(ctx: Context, package: str) -> NoReturn:
     """Installs PACKAGE."""
     options = ctx.obj.copy()
     if options[KDEBUG] > 0:
-        print("install({0}, {1}) called!".format(ctx.obj, package))
+        print(f"install({ctx.obj}, {package}) called!")
     phandler = create_handler(options)
     sys.exit(phandler.install_action(package))
 
@@ -90,12 +88,12 @@ def uninstall(ctx: Context, package: str) -> NoReturn:
     """Uninstall PACKAGE."""
     options = ctx.obj.copy()
     if options[KDEBUG] > 0:
-        print("uninstall({0}, {1}) called!".format(ctx.obj, package))
+        print(f"uninstall({ctx.obj}, {package}) called!")
     phandler = create_handler(options)
     sys.exit(phandler.uninstall_action(package))
 
 
-@click.group(context_settings=CONTEXT_SETTINGS)
+@click.group(context_settings={"help_option_names": ["-h", "--help"]})
 @click.option("-d", "--debug", count=True, default=0, help="increment debug level")
 @click.option("-o", "--out", "output", help="specify output file")
 @click.option("-q", "--quiet/--no-quiet", default=False, help="specify quiet mode")

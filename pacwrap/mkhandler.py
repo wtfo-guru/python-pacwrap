@@ -1,5 +1,4 @@
 import re
-from typing import Tuple
 
 import distro
 from cmp_version import cmp_version  # type: ignore[import-untyped]
@@ -12,7 +11,7 @@ from pacwrap.pkgmgr import PackageHandler
 from pacwrap.yum import YumHandler
 
 
-def get_osinfo(options: StrAnyDict) -> Tuple[str, str, str]:
+def get_osinfo(options: StrAnyDict) -> tuple[str, str, str]:
     """Returns distro data sanely."""
     osid: str = distro.id()
     oslike: str = distro.like()
@@ -55,5 +54,5 @@ def create_handler(options: StrAnyDict) -> PackageHandler:
     elif re.search("rhel", oslike):
         phandler = create_rhel_handler(options, osid, osvers)
     else:
-        raise ValueError("Unsupported distro like => {0}".format(oslike))
+        raise ValueError(f"Unsupported distro like => {oslike}")
     return phandler

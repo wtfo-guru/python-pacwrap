@@ -1,7 +1,10 @@
 # See https://pre-commit.com for more information
 # See https://pre-commit.com/hooks.html for more hooks
+# boiler_plate: pre-commit/python-config.poetry
+# sync: true
+# version: 2
 ---
-exclude: '^attic/|^.vscode/|^docs/conf.py'
+exclude: '^attic/$|^docs/conf.py'
 default_install_hook_types: ["pre-commit", "commit-msg"]
 default_stages: ["pre-commit"]
 
@@ -24,21 +27,16 @@ repos:
       - id: no-commit-to-branch
         args: ['--branch', 'main']
 
-  - repo: https://github.com/pycqa/isort
-    rev: 9.0.0b1
-    hooks:
-      - id: isort
-        name: isort (python)
 
   - repo: https://github.com/psf/black
-    rev: 26.5.1  # stable 0
+    rev: 26.12.0  # stable 0
     hooks:
       - id: black
         language_version: python3
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # Ruff version.
-    rev: v0.15.22
+    rev: v0.17.8
     hooks:
       # Run the linter.
       - id: ruff-check
@@ -47,14 +45,14 @@ repos:
       # - id: ruff-format
 
   - repo: https://github.com/PyCQA/flake8
-    rev: 7.3.0
+    rev: 7.5.0
     hooks:
       - id: flake8
         args: ['--max-line-length=88', '--show-source']
         additional_dependencies: [wemake-python-styleguide >= 1.6.1]
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.16.5
+    rev: v4.21.1
     hooks:
       - id: commitizen
         stages: [commit-msg]
@@ -67,3 +65,5 @@ repos:
         entry: /usr/local/bin/encryption-check.sh
         files: ((^|/)vault|vault.y[a]{0,1}ml$|.vault$)
         language: script
+...
+# vim: set ft=yml ts=2 sw=2 et:

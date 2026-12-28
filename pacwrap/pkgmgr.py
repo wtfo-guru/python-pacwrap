@@ -1,9 +1,7 @@
-import subprocess  # noqa: S404
+import subprocess
 import tempfile
 from pathlib import Path
-from typing import IO, BinaryIO, NoReturn, Optional, Tuple, Union
-
-from wtforglib.versioned import unlink_path
+from typing import IO, BinaryIO, NoReturn
 
 from pacwrap.options import Options
 
@@ -19,11 +17,9 @@ class PackageHandler(Options):  # noqa: WPS214
 
     def unhandled(self, action: str) -> NoReturn:
         """Raises NotImplementedError."""
+        c_name = self.__class__.__name__
         raise NotImplementedError(
-            "class {0} doesn't handle a file {1}!".format(
-                self.__class__.__name__,
-                action,
-            ),
+            f"class {c_name} doesn't handle a file {action}!",
         )
 
     def file_action(self, fpath: str) -> int:
@@ -52,35 +48,36 @@ class PackageHandler(Options):  # noqa: WPS214
         """List packages."""
         self.unhandled("list packages")
 
-    def run_pipes_script(self, cmds: Tuple[str, ...]) -> int:
+    def run_pipes_script(self, cmds: tuple[str, ...]) -> int:
         """Create a script file of piped commands and run it."""
         joined = " | ".join(cmds)
         if self.test:
-            print("noex: {0}".format(joined))
+            print(f"noex: {joined}")
             return 0
-        script = "#!/bin/sh\n\n{0}".format(joined)
-        fp = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", delete=False)
-        sname = Path(fp.name)
-        print(script, file=fp)
-        fp.close()
-        sname.chmod(XPERM)
-        rtn_val = self.run_command((fp.name,))
-        unlink_path(sname, missing_ok=True)
-        return rtn_val
+        script = f"#!/bin/sh\n\n{joined}"
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", delete=False
+        ) as fp:
+            sname = Path(fp.name)
+            print(script, file=fp)
+            fp.close()
+            sname.chmod(XPERM)
+            rtn_val = self.run_command((fp.name,))
+            return rtn_val
 
-    def decode_if(self, bval: Optional[Union[bytes, IO[bytes]]]) -> str:  # noqa:WPS234
+    def decode_if(self, bval: bytes | IO[bytes] | None) -> str:  # noqa:WPS234
         """Decodes darn byte like stuff."""
         if isinstance(bval, bytes):
             return bval.decode("utf-8")
         if isinstance(bval, BinaryIO):
             return bval.read().decode("utf-8")
-        print("NOTICE: Unable to decode type: {0}".format(str(type(bval))))
+        print(f"NOTICE: Unable to decode type: {type(bval)!s}")
         return ""
 
     def handle_cmd_out(  # noqa: WPS234
         self,
-        out: Optional[Union[bytes, IO[bytes]]],
-        err: Optional[Union[bytes, IO[bytes]]],
+        out: bytes | IO[bytes] | None,
+        err: bytes | IO[bytes] | None,
         rcode: int,
     ) -> None:
         """Manage subprocess outputs."""
@@ -95,18 +92,18 @@ class PackageHandler(Options):  # noqa: WPS214
             with open(self.output, "w") as outf:
                 outf.write(ostr)
                 if estr:
-                    outf.write("stderr:\n{0}".format(estr))
+                    outf.write(f"stderr:\n{estr}")
         if not self.quiet:
             print(ostr)
             if estr:
-                print("stderr:\n{0}".format(estr))
+                print(f"stderr:\n{estr}")
 
-    def run_command(self, args: Tuple[str, ...]) -> int:
+    def run_command(self, args: tuple[str, ...]) -> int:
         """Runs commands specified by args."""
         if self.test:
-            print("noex: {0}".format(" ".join(args)))
+            print("noex: {}".format(" ".join(args)))
             return 0
-        res = subprocess.run(args, shell=False, capture_output=True)
+        res = subprocess.run(args, check=False, shell=False, capture_output=True)
         self.handle_cmd_out(res.stdout, res.stderr, res.returncode)
         return res.returncode
 
@@ -114,11 +111,11 @@ class PackageHandler(Options):  # noqa: WPS214
         """List files in specified package."""
         return self.run_command(self._list_package_args(package_nm))
 
-    def _list_package_args(self, package_nm: str) -> Tuple[str, ...]:
+    def _list_package_args(self, package_nm: str) -> tuple[str, ...]:
         """Return list package command args for handler."""
         self.unhandled("_list_package_args")
 
-    def _info_cmd_args(self, package: str) -> Tuple[str, ...]:
+    def _info_cmd_args(self, package: str) -> tuple[str, ...]:
         """Return info command args for handler."""
         self.unhandled("_info_cmd_args")
 
@@ -130,6 +127,6 @@ class PackageHandler(Options):  # noqa: WPS214
         """Install specified package."""
         self.unhandled("_uninstall_action")
 
-    def _file_cmd_args(self, fpath: str) -> Tuple[str, ...]:
+    def _file_cmd_args(self, fpath: str) -> tuple[str, ...]:
         """Return file command args for handler."""
         self.unhandled("_file_cmd_args")

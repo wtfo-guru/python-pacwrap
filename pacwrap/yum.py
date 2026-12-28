@@ -1,5 +1,3 @@
-from typing import Optional, Tuple
-
 from wtforglib.kinds import StrAnyDict
 
 from pacwrap.pkgmgr import PackageHandler
@@ -8,7 +6,7 @@ from pacwrap.pkgmgr import PackageHandler
 class YumHandler(PackageHandler):
     """Class to handle yum package management."""
 
-    def __init__(self, opts: Optional[StrAnyDict] = None):
+    def __init__(self, opts: StrAnyDict | None = None):
         """Creates a yum package handler."""
         super().__init__(opts)
         self.pkgcmd = "yum"
@@ -16,7 +14,7 @@ class YumHandler(PackageHandler):
     def list_packages(self) -> int:
         """List packages."""
         cmds = (
-            "rpm -qa --qf '%{name}-%{version}-%{release}.%{arch}.rpm\\n'",  # noqa: WPS342, E501
+            r"rpm -qa --qf '%{name}-%{version}-%{release}.%{arch}.rpm\n'",
             "sort",
         )
         return self.run_pipes_script(cmds)
@@ -29,15 +27,15 @@ class YumHandler(PackageHandler):
             cmd.insert(1, "--refresh")
         return self.run_command(tuple(cmd))
 
-    def _file_cmd_args(self, fpath: str) -> Tuple[str, ...]:
+    def _file_cmd_args(self, fpath: str) -> tuple[str, ...]:
         """Return file command args for handler."""
         return ("rpm", "-qf", fpath)
 
-    def _info_cmd_args(self, package: str) -> Tuple[str, ...]:
+    def _info_cmd_args(self, package: str) -> tuple[str, ...]:
         """Return info command args for handler."""
         return ("rpm", "-qi", package)
 
-    def _list_package_args(self, package_nm: str) -> Tuple[str, ...]:
+    def _list_package_args(self, package_nm: str) -> tuple[str, ...]:
         """Return list package command args for handler."""
         return ("rpm", "-ql", package_nm)
 
