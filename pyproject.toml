@@ -2,7 +2,7 @@
 name = "pacwrap"
 description = "Provides single interface to several common Linux package managers."
 keywords = []
-version = "0.6.1-dev15"
+version = "0.6.2-dev0"
 dynamic = ["classifiers"]
 readme = "README.md"
 license = "MIT"
@@ -81,3 +81,6 @@ external = ["WPS", "E"]
 
 [tool.nitpick]
 style = "https://www.wtfo-guru.com/.well-known/nitpick-wtf-style.toml"
+
+[tool.black]
+target-version = ["py312"]
