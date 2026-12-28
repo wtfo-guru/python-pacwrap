@@ -1,14 +1,34 @@
 [project]
 name = "pacwrap"
+version = "0.6.2-dev1"
 description = "Provides single interface to several common Linux package managers."
-keywords = []
-version = "0.6.2-dev0"
-dynamic = ["classifiers"]
+authors = [{ name = "Quien Sabe", email = "qs5779@mail.com" }]
+requires-python = ">=3.11,<4.0"
 readme = "README.md"
 license = "MIT"
-authors = [{name = "Quien Sabe", email = "qs5779@mail.com"}]
-requires-python = '>=3.11,<4.0'
-dependencies = ['click (>=8.1.0,<9.0.0)', 'distro (>=1.9,<2.0)', 'wtforglib (>=1.0.0,<2.0.0)', 'cmp-version (>=3.0.0,<4.0.0)']
+keywords = []
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "click (>=8.1.0,<9.0.0)",
+    "distro (>=1.9,<2.0)",
+    "wtforglib (>=1.0.0,<2.0.0)",
+    "cmp-version (>=3.0.0,<4.0.0)",
+]
 
 [project.urls]
 homepage = "https://github.com/wtfo-guru/pacwrap"
@@ -17,64 +37,42 @@ documentation = "https://python-pacwrap.readthedocs.io/en/stable"
 [project.scripts]
 pacwrap = "pacwrap.cli:main"
 
-[tool.poetry]
-
-classifiers = [
-  "Development Status :: 4 - Beta",
-  "Environment :: Console",
-  "Intended Audience :: End Users/Desktop",
-  "Intended Audience :: System Administrators",
-  "Operating System :: POSIX :: Linux",
-  "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Programming Language :: Python :: 3.14",
-  "Topic :: Utilities",
-  "Typing :: Typed",
+[dependency-groups]
+dev = [
+    "mypy>=1.17.0,<2",
+    "wemake-python-styleguide>=1.0,<2",
+    "flake8-pytest-style>=2.0,<3",
+    "doc8>=2.0,<3",
+    "pytest>=9.0,<10",
+    "pytest-cov>=7.0,<8",
+    "pytest-randomly>=4.0.0,<5",
+    "isort>=8.0,<9",
+    "black>=26.0,<27",
+    "requests-cache>=1.0,<2",
+    "jmespath>=1.0,<2",
+    "pytest-click>=1.1.0,<2",
+    "ruff>=0.17.0,<0.18",
 ]
-requires-poetry = '>=2.0'
+docs = [
+    "sphinx>=8.0,<9",
+    "sphinx-autodoc-typehints>=3.0,<4",
+    "tomli>=2.0,<3",
+    "sphinx_mdinclude>=0.6.2,<0.7",
+]
 
-[tool.poetry.group.dev]
-optional = true
+[tool.uv]
 
-[tool.poetry.group.dev.dependencies]
-mypy = "^1.17.0"
-wemake-python-styleguide = "^1.0"
-flake8-pytest-style = "^2.0"
-doc8 = "^2.0"
-pytest = "^9.0"
-pytest-cov = "^7.0"
-pytest-randomly = "^4.0.0"
-isort = "^8.0"
-black = "^26.0"
-requests-cache = "^1.0"
-jmespath = "^1.0"
-pytest-click = "^1.1.0"
-ruff = "^0.17.0"
+[[tool.uv.index]]
+name = "PyPI"
+url = "https://pypi.org/simple/"
 
-[tool.poetry.group.docs]
-optional = true
-
-[tool.poetry.group.docs.dependencies]
-sphinx = "^8.0"
-sphinx-autodoc-typehints = "^3.0"
-tomli = "^2.0"
-sphinx_mdinclude = "^0.6.2"
-
-[[tool.poetry.source]]
+[[tool.uv.index]]
 name = "test-pypi"
 url = "https://test.pypi.org/simple/"
-priority = "supplemental"
-
-[[tool.poetry.source]]
-name = "PyPI"
-priority = "primary"
 
 [build-system]
-requires = ["poetry-core>=1.2.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
 
 [tool.ruff.lint]
 external = ["WPS", "E"]
@@ -83,4 +81,4 @@ external = ["WPS", "E"]
 style = "https://www.wtfo-guru.com/.well-known/nitpick-wtf-style.toml"
 
 [tool.black]
-target-version = ["py312"]
+target-version = ["py311", "py312"]
